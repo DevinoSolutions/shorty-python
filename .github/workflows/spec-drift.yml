@@ -11,12 +11,14 @@ on:
 
 permissions:
   contents: read
-  issues: write
 
 jobs:
   check-drift:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
